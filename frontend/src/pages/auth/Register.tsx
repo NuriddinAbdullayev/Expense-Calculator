@@ -1,5 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
+import axios from 'axios';
 
 import { register as registerUser } from '../../api/auth';
 import { useAuth } from '../../contexts/AuthContext';
@@ -21,6 +22,7 @@ export default function Register() {
   const {
     register,
     handleSubmit,
+    formState: { errors, isSubmitting },
   } = useForm<RegisterForm>();
 
   async function onSubmit(data: RegisterForm) {
@@ -31,7 +33,11 @@ export default function Register() {
 
       navigate('/dashboard');
     } catch (err) {
-      alert('Registration failed');
+      const message = axios.isAxiosError(err)
+        ? getApiErrorMessage(err.response?.data)
+        : 'Registration failed. Please try again.';
+
+      alert(message);
     }
   }
 
@@ -55,29 +61,35 @@ export default function Register() {
           label="Name"
           type="text"
           {...register('name', {
-            required: true,
+            required: 'Name is required',
           })}
+          error={errors.name?.message}
         />
 
         <Input
           label="Email"
           type="email"
           {...register('email', {
-            required: true,
+            required: 'Email is required',
           })}
+          error={errors.email?.message}
         />
 
         <Input
           label="Password"
           type="password"
           {...register('password', {
-            required: true,
-            minLength: 6,
+            required: 'Password is required',
+            minLength: {
+              value: 8,
+              message: 'Password must be at least 8 characters',
+            },
           })}
+          error={errors.password?.message}
         />
 
-        <Button type="submit">
-          Register
+        <Button type="submit" disabled={isSubmitting}>
+          {isSubmitting ? 'Creating account...' : 'Register'}
         </Button>
 
         <p className="text-center text-sm">
