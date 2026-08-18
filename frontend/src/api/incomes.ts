@@ -2,7 +2,7 @@ import api from './axios';
 import type { Income } from '../types/income';
 
 export async function getIncomes() {
-  const response = await api.get<Income[]>('/income');
+  const response = await api.get<Income[]>('/incomes');
   return response.data;
 }
 
@@ -10,9 +10,10 @@ export async function createIncome(data: {
   source: string;
   amount: number;
   description?: string;
+  date: string;
 }) {
   const response = await api.post<Income>(
-    '/income',
+    '/incomes',
     data,
   );
 
@@ -25,10 +26,11 @@ export async function updateIncome(
     source: string;
     amount: number;
     description?: string;
+    date: string;
   },
 ) {
   const response = await api.patch(
-    `/income/${id}`,
+    `/incomes/${id}`,
     data,
   );
 
@@ -36,5 +38,5 @@ export async function updateIncome(
 }
 
 export async function deleteIncome(id: number) {
-  await api.delete(`/income/${id}`);
+  await api.delete(`/incomes/${id}`);
 }

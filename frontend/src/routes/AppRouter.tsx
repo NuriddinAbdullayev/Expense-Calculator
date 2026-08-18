@@ -48,13 +48,15 @@ export default function AppRouter() {
       />
 
       <Route
-        path="/income"
+        path="/incomes"
         element={
           <PrivateRoute>
             <Incomes />
           </PrivateRoute>
         }
       />
+
+      <Route path="/income" element={<Navigate to="/incomes" replace />} />
 
       <Route
         path="/expenses"

@@ -127,6 +127,7 @@ export default function Expenses() {
                   selected.description,
                 categoryId:
                   selected.category.id,
+                date: selected.date.slice(0, 10),
               }
             }
             loading={

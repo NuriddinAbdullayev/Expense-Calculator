@@ -12,6 +12,7 @@ export function useDeleteIncome() {
     mutationFn: deleteIncome,
 
     onSuccess() {
+      queryClient.invalidateQueries();
       queryClient.invalidateQueries({
         queryKey: ['income'],
       });

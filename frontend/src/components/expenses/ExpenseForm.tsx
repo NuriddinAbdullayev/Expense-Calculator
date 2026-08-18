@@ -10,6 +10,7 @@ interface ExpenseFormData {
   amount: number;
   description: string;
   categoryId: number;
+  date: string;
 }
 
 interface Props {
@@ -47,12 +48,20 @@ export default function ExpenseForm({
         type="number"
         {...register('amount', {
           valueAsNumber: true,
+          required: true,
+          min: 0.01,
         })}
       />
 
       <Input
+        label="Date"
+        type="date"
+        {...register('date', { required: true })}
+      />
+
+      <Input
         label="Description"
-        {...register('description')}
+        {...register('description', { required: true })}
       />
 
       <div className="space-y-2">

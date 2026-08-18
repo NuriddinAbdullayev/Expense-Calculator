@@ -10,6 +10,7 @@ export function useCreateCategory() {
     mutationFn: createCategory,
 
     onSuccess: () => {
+      queryClient.invalidateQueries();
       queryClient.invalidateQueries({
         queryKey: ['categories'],
       });

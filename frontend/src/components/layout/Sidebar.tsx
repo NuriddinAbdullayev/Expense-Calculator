@@ -19,7 +19,7 @@ const links = [
   },
   {
     name: 'Income',
-    path: '/income',
+    path: '/incomes',
     icon: Wallet,
   },
   {

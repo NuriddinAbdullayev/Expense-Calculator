@@ -9,6 +9,7 @@ interface Props {
     source: string;
     amount: number;
     description?: string;
+    date: string;
   };
 
   loading?: boolean;
@@ -31,7 +32,7 @@ export default function IncomeForm({
 
   useEffect(() => {
     reset(initialValues);
-  }, [initialValues]);
+  }, [initialValues, reset]);
 
   return (
     <form
@@ -46,10 +47,18 @@ export default function IncomeForm({
       />
 
       <Input
+        label="Date"
+        type="date"
+        {...register('date', { required: true })}
+      />
+
+      <Input
         label="Amount"
         type="number"
         {...register('amount', {
           valueAsNumber: true,
+          required: true,
+          min: 0.01,
         })}
       />
 

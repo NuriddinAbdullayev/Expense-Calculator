@@ -10,6 +10,7 @@ export async function createExpense(data: {
   amount: number;
   description: string;
   categoryId: number;
+  date: string;
 }) {
   const response = await api.post<Expense>(
     '/expenses',

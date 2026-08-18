@@ -12,6 +12,7 @@ export function useCreateIncome() {
     mutationFn: createIncome,
 
     onSuccess() {
+      queryClient.invalidateQueries();
       queryClient.invalidateQueries({
         queryKey: ['income'],
       });

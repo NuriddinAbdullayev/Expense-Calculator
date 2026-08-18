@@ -15,6 +15,7 @@ export function useUpdateExpense() {
     }: any) => updateExpense(id, data),
 
     onSuccess() {
+      queryClient.invalidateQueries();
       queryClient.invalidateQueries({
         queryKey: ['expenses'],
       });

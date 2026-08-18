@@ -10,6 +10,7 @@ export function useDeleteCategory() {
     mutationFn: deleteCategory,
 
     onSuccess: () => {
+      queryClient.invalidateQueries();
       queryClient.invalidateQueries({
         queryKey: ['categories'],
       });

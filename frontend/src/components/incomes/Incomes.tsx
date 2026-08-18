@@ -113,7 +113,7 @@ export default function Incomes() {
           }
         >
           <IncomeForm
-            initialValues={selected}
+            initialValues={selected && { ...selected, date: selected.date.slice(0, 10) }}
             loading={
               createIncome.isPending ||
               updateIncome.isPending

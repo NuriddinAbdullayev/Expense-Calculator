@@ -12,6 +12,7 @@ export function useDeleteExpense() {
     mutationFn: deleteExpense,
 
     onSuccess() {
+      queryClient.invalidateQueries();
       queryClient.invalidateQueries({
         queryKey: ['expenses'],
       });

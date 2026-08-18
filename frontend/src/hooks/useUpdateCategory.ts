@@ -19,6 +19,7 @@ export function useUpdateCategory() {
       }),
 
     onSuccess: () => {
+      queryClient.invalidateQueries();
       queryClient.invalidateQueries({
         queryKey: ['categories'],
       });

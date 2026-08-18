@@ -15,6 +15,7 @@ export function useUpdateIncome() {
     }: any) => updateIncome(id, data),
 
     onSuccess() {
+      queryClient.invalidateQueries();
       queryClient.invalidateQueries({
         queryKey: ['income'],
       });

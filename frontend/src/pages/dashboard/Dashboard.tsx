@@ -68,7 +68,7 @@ export default function Dashboard() {
           icon={<PiggyBank size={20} />}
         />
 
-        <div className="mt-8 grid gap-6 lg:grid-cols-2">
+        <div className="col-span-full mt-2 grid gap-6 lg:grid-cols-2">
           <Card title="Recent Expenses">
             {data.latestExpenses.length === 0 ? (
               <p className="text-gray-500">
