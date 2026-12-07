@@ -105,3 +105,14 @@ export default function Register() {
     </div>
   );
 }
+
+function getApiErrorMessage(data: unknown): string {
+  if (typeof data !== 'object' || data === null || !('message' in data)) {
+    return 'Registration failed. Please try again.';
+  }
+
+  const message = data.message;
+  if (Array.isArray(message)) return message.join(', ');
+  if (typeof message === 'string') return message;
+  return 'Registration failed. Please try again.';
+}
