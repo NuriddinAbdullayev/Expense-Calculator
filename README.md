@@ -84,10 +84,6 @@ Deploy the frontend and API as separate services, and use a managed PostgreSQL d
 
 This repository does not include hosting-provider configuration, automated deployment, production observability, or a production security review. Before a public launch, verify the production environment and allowed origins, use a strong JWT secret and HTTPS, and review operational needs such as backups and monitoring.
 
-## Interview walkthrough
-
-> “I built a full-stack personal expense tracker. A user signs in, records income and categorized expenses, and gets a dashboard and charts showing balance, monthly cash flow, and category totals. The React client talks to a NestJS REST API. Nest modules separate each domain; services use Prisma to query PostgreSQL. JWT authentication protects personal data, bcrypt hashes passwords, DTO validation rejects malformed input. I used React Query for server-state fetching and cache updates, and Swagger to make the API explorable.”
-
 ### Typical request flow
 
 1. The user logs in; the API checks the bcrypt hash and returns a signed JWT.
